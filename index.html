@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auditoría de Diseño Web — Guía de Diagnóstico</title>
+    <meta name="author" content="cri.works" />
+    <link rel="canonical" href="https://cri.works" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #f5f2ec;
+        --ink: #1a1612;
+        --ink-2: #5c5448;
+        --ink-3: #9b9080;
+        --accent: #c8440e;
+        --accent-soft: #f0e8df;
+        --line: #ddd7cc;
+        --card: #ffffff;
+
+        --serif: 'DM Serif Display', Georgia, serif;
+        --mono: 'DM Mono', monospace;
+        --sans: 'DM Sans', system-ui, sans-serif;
+
+        --max: 820px;
+        --gap: clamp(2rem, 5vw, 4rem);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── Layout ── */
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+      }
+
+      /* ── Header ── */
+      header {
+        border-bottom: 1px solid var(--line);
+        padding: 1.5rem 0;
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        z-index: 10;
+      }
+
+      header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--ink-2);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .header-nav {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+      }
+
+      .header-nav a {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-3);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+
+      .header-nav a:hover {
+        color: var(--ink);
+      }
+
+      /* ── Hero ── */
+      .hero {
+        padding: var(--gap) 0 calc(var(--gap) * 1.5);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-eyebrow {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .hero-eyebrow::before {
+        content: '';
+        display: block;
+        width: 2rem;
+        height: 1px;
+        background: var(--accent);
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        line-height: 1.15;
+        color: var(--ink);
+        margin-bottom: 1.5rem;
+        max-width: 640px;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .hero-lead {
+        font-size: 1rem;
+        color: var(--ink-2);
+        max-width: 560px;
+        line-height: 1.75;
+        margin-bottom: 2rem;
+      }
+
+      .hero-meta {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--ink-3);
+        letter-spacing: 0.04em;
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+
+      /* ── Section titles ── */
+      .section {
+        padding: var(--gap) 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section:last-child {
+        border-bottom: none;
+      }
+
+      .section-label {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--ink-3);
+        margin-bottom: 2.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .section-label::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      /* ── Category cards ── */
+      .category {
+        margin-bottom: 3rem;
+      }
+
+      .category:last-child {
+        margin-bottom: 0;
+      }
+
+      .category-header {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1rem 1.25rem;
+        align-items: start;
+        margin-bottom: 1.5rem;
+      }
+
+      .cat-num {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--accent);
+        font-weight: 500;
+        padding-top: 0.35rem;
+        min-width: 1.5rem;
+      }
+
+      .cat-title-block {
+      }
+
+      .cat-scope {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-3);
+        margin-bottom: 0.25rem;
+      }
+
+      h2 {
+        font-family: var(--serif);
+        font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+        line-height: 1.2;
+        color: var(--ink);
+      }
+
+      .cat-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        padding-left: 2.75rem;
+      }
+
+      @media (max-width: 600px) {
+        .cat-body {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .findings-card,
+      .opp-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1.25rem;
+      }
+
+      .findings-card {
+        border-top: 3px solid var(--line);
+      }
+
+      .opp-card {
+        border-top: 3px solid var(--accent);
+      }
+
+      .card-label {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-3);
+        margin-bottom: 0.85rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .findings-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .findings-list li {
+        font-size: 0.875rem;
+        color: var(--ink-2);
+        padding-left: 1rem;
+        position: relative;
+        line-height: 1.5;
+      }
+
+      .findings-list li::before {
+        content: '—';
+        position: absolute;
+        left: 0;
+        color: var(--line);
+        font-size: 0.75rem;
+      }
+
+      .opp-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .opp-item-title {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 0.2rem;
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      .opp-item-title::before {
+        content: '→';
+        color: var(--accent);
+        font-size: 0.8rem;
+        flex-shrink: 0;
+        padding-top: 0.05rem;
+      }
+
+      .opp-item-desc {
+        font-size: 0.8rem;
+        color: var(--ink-3);
+        padding-left: 1.1rem;
+        line-height: 1.5;
+      }
+
+      /* ── Summary / Objetivos ── */
+      .objectives-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 2rem;
+      }
+
+      .obj-item {
+        background: var(--card);
+        padding: 1.5rem;
+        position: relative;
+      }
+
+      .obj-num {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--accent);
+        letter-spacing: 0.06em;
+        margin-bottom: 0.6rem;
+        font-weight: 500;
+      }
+
+      .obj-title {
+        font-family: var(--serif);
+        font-size: 1.05rem;
+        color: var(--ink);
+        margin-bottom: 0.35rem;
+        line-height: 1.3;
+      }
+
+      .obj-desc {
+        font-size: 0.8rem;
+        color: var(--ink-3);
+        line-height: 1.6;
+      }
+
+      /* ── Checklist rápido ── */
+      .checklist {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 2rem;
+      }
+
+      .check-item {
+        display: grid;
+        grid-template-columns: 1.5rem 1fr;
+        gap: 0.75rem;
+        align-items: start;
+        padding: 0.75rem 1rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        cursor: pointer;
+        transition: border-color 0.15s;
+        user-select: none;
+      }
+
+      .check-item:hover {
+        border-color: var(--ink-3);
+      }
+      .check-item.checked {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .check-box {
+        width: 1rem;
+        height: 1rem;
+        border: 1.5px solid var(--line);
+        border-radius: 2px;
+        margin-top: 0.15rem;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+      }
+
+      .check-item.checked .check-box {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .check-item.checked .check-box::after {
+        content: '✓';
+        color: white;
+        font-size: 0.6rem;
+        font-weight: 700;
+      }
+
+      .check-text {
+        font-size: 0.875rem;
+        color: var(--ink-2);
+        line-height: 1.5;
+      }
+
+      .check-text strong {
+        color: var(--ink);
+        font-weight: 500;
+        display: block;
+        margin-bottom: 0.1rem;
+      }
+
+      .check-item.checked .check-text {
+        color: var(--ink-3);
+      }
+      .check-item.checked .check-text strong {
+        color: var(--ink-2);
+      }
+
+      .check-progress {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--ink-3);
+        margin-top: 1rem;
+        text-align: right;
+      }
+
+      .check-progress span {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      /* ── Footer ── */
+      footer {
+        padding: 2.5rem 0;
+        border-top: 1px solid var(--line);
+        margin-top: var(--gap);
+      }
+
+      footer .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-copy {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--ink-3);
+        letter-spacing: 0.04em;
+      }
+
+      /* ── Divider line ── */
+      .rule {
+        width: 100%;
+        height: 1px;
+        background: var(--line);
+        margin: 2rem 0;
+      }
+
+      /* ── Animations ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero > * {
+        animation: fadeUp 0.5s ease both;
+      }
+
+      .hero > *:nth-child(1) {
+        animation-delay: 0.05s;
+      }
+      .hero > *:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .hero > *:nth-child(3) {
+        animation-delay: 0.25s;
+      }
+      .hero > *:nth-child(4) {
+        animation-delay: 0.35s;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <span class="logo">Auditoría de <span>Diseño Web</span></span>
+        <nav>
+          <ul class="header-nav">
+            <li><a href="#diagnostico">Diagnóstico</a></li>
+            <li><a href="#objetivos">Objetivos</a></li>
+            <li><a href="#checklist">Checklist</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap">
+          <p class="hero-eyebrow">Guía de diagnóstico rápido</p>
+          <h1>Detecta el problema.<br /><em>Construye el argumento.</em></h1>
+          <p class="hero-lead">
+            Un framework para auditar webs existentes, identificar los hallazgos más comunes y
+            traducirlos en oportunidades concretas de diseño. Del diagnóstico al rediseño, con
+            estructura.
+          </p>
+          <div class="hero-meta">
+            <span>6 categorías de auditoría</span>
+            <span>6 objetivos de rediseño</span>
+            <span>Checklist interactivo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORÍAS -->
+      <section class="section" id="diagnostico">
+        <div class="wrap">
+          <p class="section-label">Categorías de diagnóstico</p>
+
+          <!-- 01 Primera impresión -->
+          <div class="category">
+            <div class="category-header">
+              <span class="cat-num">01</span>
+              <div class="cat-title-block">
+                <p class="cat-scope">Auditoría / Sección Hero</p>
+                <h2>Primera impresión</h2>
+              </div>
+            </div>
+            <div class="cat-body">
+              <div class="findings-card">
+                <p class="card-label">Hallazgos frecuentes</p>
+                <ul class="findings-list">
+                  <li>Falta de impacto visual al cargar la página.</li>
+                  <li>Identidad corporativa mal aplicada o inconsistente.</li>
+                  <li>Fotografías sin criterio de selección ni coherencia estilística.</li>
+                  <li>Paleta de colores que no comunica el posicionamiento de la marca.</li>
+                  <li>Tipografías genéricas o mezcladas sin sistema.</li>
+                </ul>
+              </div>
+              <div class="opp-card">
+                <p class="card-label">Oportunidades</p>
+                <ul class="opp-list">
+                  <li>
+                    <p class="opp-item-title">Diseñar una estrategia visual web</p>
+                    <p class="opp-item-desc">
+                      Crear una apariencia que facilite el consumo de información y proyecte
+                      credibilidad desde el primer scroll.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="opp-item-title">Diseñar o consolidar la identidad corporativa</p>
+                    <p class="opp-item-desc">
+                      Construir o reorganizar una imagen de marca que ordene el posicionamiento y
+                      sea consistente en todos los puntos de contacto.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 Llamado a la acción -->
+          <div class="category">
+            <div class="category-header">
+              <span class="cat-num">02</span>
+              <div class="cat-title-block">
+                <p class="cat-scope">Auditoría / Sección Hero</p>
+                <h2>Llamado a la acción</h2>
+              </div>
+            </div>
+            <div class="cat-body">
+              <div class="findings-card">
+                <p class="card-label">Hallazgos frecuentes</p>
+                <ul class="findings-list">
+                  <li>Mensaje principal genérico, sin diferenciación real.</li>
+                  <li>Ausencia de un objetivo de conversión claro.</li>
+                  <li>Sin llamado a la acción visible o con uno irrelevante.</li>
+                  <li>Múltiples CTAs compitiendo entre sí sin jerarquía.</li>
+                  <li>Propuesta de valor no visible en los primeros tres segundos.</li>
+                </ul>
+              </div>
+              <div class="opp-card">
+                <p class="card-label">Oportunidades</p>
+                <ul class="opp-list">
+                  <li>
+                    <p class="opp-item-title">Aclarar la propuesta de valor</p>
+                    <p class="opp-item-desc">
+                      Definir un mensaje claro, específico y alineado con la audiencia objetivo.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="opp-item-title">Definir el objetivo de conversión</p>
+                    <p class="opp-item-desc">
+                      Establecer qué debe lograr la web y articular todo el diseño alrededor de ese
+                      foco.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 Diagramación -->
+          <div class="category">
+            <div class="category-header">
+              <span class="cat-num">03</span>
+              <div class="cat-title-block">
+                <p class="cat-scope">Auditoría / Sección Hero y Home</p>
+                <h2>Diagramación y composición</h2>
+              </div>
+            </div>
+            <div class="cat-body">
+              <div class="findings-card">
+                <p class="card-label">Hallazgos frecuentes</p>
+                <ul class="findings-list">
+                  <li>Patrones de lectura F y Z desaprovechados.</li>
+                  <li>Orden de elementos sin jerarquía visual clara.</li>
+                  <li>Espaciados inconsistentes o sin sistema base.</li>
+                  <li>Densidad de información sin ritmo ni respiración.</li>
+                  <li>Grilla rota o ausente en secciones clave.</li>
+                </ul>
+              </div>
+              <div class="opp-card">
+                <p class="card-label">Oportunidades</p>
+                <ul class="opp-list">
+                  <li>
+                    <p class="opp-item-title">Organizar la arquitectura de contenido</p>
+                    <p class="opp-item-desc">
+                      Reestructurar secciones con criterio de lectura, jerarquía y flujo narrativo
+                      para guiar al usuario hacia la conversión.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="opp-item-title">Establecer un sistema de espaciado</p>
+                    <p class="opp-item-desc">
+                      Definir un ritmo tipográfico y espacial que mejore la legibilidad y la
+                      percepción de orden.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 Arquitectura de contenido -->
+          <div class="category">
+            <div class="category-header">
+              <span class="cat-num">04</span>
+              <div class="cat-title-block">
+                <p class="cat-scope">Auditoría / Página inicial</p>
+                <h2>Arquitectura de contenido</h2>
+              </div>
+            </div>
+            <div class="cat-body">
+              <div class="findings-card">
+                <p class="card-label">Hallazgos frecuentes</p>
+                <ul class="findings-list">
+                  <li>Exceso de texto donde deberían ir imágenes o iconografía.</li>
+                  <li>Secciones estándar ausentes: características, proceso, testimonios.</li>
+                  <li>Sin descripción de cómo funciona el servicio o producto.</li>
+                  <li>Sin prueba social: casos de uso, logos de clientes, reseñas.</li>
+                  <li>Contenido que informa pero no persuade ni genera deseo.</li>
+                  <li>Preguntas frecuentes ausentes o desaprovechadas.</li>
+                </ul>
+              </div>
+              <div class="opp-card">
+                <p class="card-label">Oportunidades</p>
+                <ul class="opp-list">
+                  <li>
+                    <p class="opp-item-title">Organizar la arquitectura de contenido</p>
+                    <p class="opp-item-desc">
+                      Reestructurar secciones y reescribir el contenido con foco en conversión y
+                      flujo narrativo.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="opp-item-title">Ilustrar información en imágenes</p>
+                    <p class="opp-item-desc">
+                      Crear o seleccionar imágenes que alivienen la lectura y traduzcan conceptos
+                      difíciles de explicar en texto.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 Navegación -->
+          <div class="category">
+            <div class="category-header">
+              <span class="cat-num">05</span>
+              <div class="cat-title-block">
+                <p class="cat-scope">Auditoría / Página inicial</p>
+                <h2>Navegación</h2>
+              </div>
+            </div>
+            <div class="cat-body">
+              <div class="findings-card">
+                <p class="card-label">Hallazgos frecuentes</p>
+                <ul class="findings-list">
+                  <li>Menú principal sin estrategia: incluye páginas irrelevantes.</li>
+                  <li>Elementos de navegación heredados del CMS o constructor de web.</li>
+                  <li>Buscadores o campos innecesarios que distraen.</li>
+                  <li>Footer sin información útil: mapa de sitio, contacto, legal.</li>
+                  <li>Sin CTA en el header o nav como ancla de conversión.</li>
+                </ul>
+              </div>
+              <div class="opp-card">
+                <p class="card-label">Oportunidades</p>
+                <ul class="opp-list">
+                  <li>
+                    <p class="opp-item-title">Organizar la arquitectura de contenido</p>
+                    <p class="opp-item-desc">
+                      Redefinir la estructura de navegación alineada al objetivo de conversión y al
+                      mapa de contenidos.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="opp-item-title">Diseñar un footer estratégico</p>
+                    <p class="opp-item-desc">
+                      Construir un pie de página que refuerce la confianza, facilite el contacto y
+                      complete el mapa del sitio.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06 Contenido global -->
+          <div class="category">
+            <div class="category-header">
+              <span class="cat-num">06</span>
+              <div class="cat-title-block">
+                <p class="cat-scope">Auditoría / Páginas complementarias</p>
+                <h2>Contenido global</h2>
+              </div>
+            </div>
+            <div class="cat-body">
+              <div class="findings-card">
+                <p class="card-label">Hallazgos frecuentes</p>
+                <ul class="findings-list">
+                  <li>Imágenes de stock genéricas o de baja calidad.</li>
+                  <li>Información sin apoyo visual que la ancle o explique.</li>
+                  <li>Espaciados inconsistentes entre páginas internas.</li>
+                  <li>Sin ritmo de lectura: bloques densos, sin breaks visuales.</li>
+                  <li>Contenido que podría unificarse en una sola página con scroll.</li>
+                  <li>Páginas huérfanas sin acceso claro desde la navegación.</li>
+                </ul>
+              </div>
+              <div class="opp-card">
+                <p class="card-label">Oportunidades</p>
+                <ul class="opp-list">
+                  <li>
+                    <p class="opp-item-title">Organizar la arquitectura de contenido</p>
+                    <p class="opp-item-desc">
+                      Reestructurar y consolidar páginas complementarias con coherencia visual y
+                      narrativa.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="opp-item-title">Ilustrar información en imágenes</p>
+                    <p class="opp-item-desc">
+                      Producir imágenes personalizadas, diagramas o infografías que alivienen la
+                      carga textual.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 07 Performance y accesibilidad -->
+          <div class="category">
+            <div class="category-header">
+              <span class="cat-num">07</span>
+              <div class="cat-title-block">
+                <p class="cat-scope">Auditoría / Experiencia técnica</p>
+                <h2>Velocidad y experiencia móvil</h2>
+              </div>
+            </div>
+            <div class="cat-body">
+              <div class="findings-card">
+                <p class="card-label">Hallazgos frecuentes</p>
+                <ul class="findings-list">
+                  <li>Carga lenta o perceptible al entrar a la web.</li>
+                  <li>Diseño no adaptado a pantallas móviles.</li>
+                  <li>Imágenes pesadas sin optimización.</li>
+                  <li>Contraste de texto insuficiente en alguna sección.</li>
+                  <li>Interacciones o botones difíciles de activar desde el móvil.</li>
+                </ul>
+              </div>
+              <div class="opp-card">
+                <p class="card-label">Oportunidades</p>
+                <ul class="opp-list">
+                  <li>
+                    <p class="opp-item-title">Diseñar con enfoque mobile-first</p>
+                    <p class="opp-item-desc">
+                      Priorizar la experiencia en dispositivos móviles como punto de partida del
+                      diseño, no como adaptación posterior.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="opp-item-title">Optimizar activos visuales</p>
+                    <p class="opp-item-desc">
+                      Producir imágenes y recursos en formatos modernos que no penalicen la
+                      velocidad percibida.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 08 SEO On-Page -->
+          <div class="category">
+            <div class="category-header">
+              <span class="cat-num">08</span>
+              <div class="cat-title-block">
+                <p class="cat-scope">Auditoría / Estructura y visibilidad</p>
+                <h2>Estructura y legibilidad para buscadores</h2>
+              </div>
+            </div>
+            <div class="cat-body">
+              <div class="findings-card">
+                <p class="card-label">Hallazgos frecuentes</p>
+                <ul class="findings-list">
+                  <li>Títulos de página genéricos o duplicados.</li>
+                  <li>Sin H1 visible o con múltiples H1 en competencia.</li>
+                  <li>URLs no descriptivas heredadas del CMS.</li>
+                  <li>Imágenes sin texto alternativo.</li>
+                  <li>Sin descripción meta orientada a conversión.</li>
+                </ul>
+              </div>
+              <div class="opp-card">
+                <p class="card-label">Oportunidades</p>
+                <ul class="opp-list">
+                  <li>
+                    <p class="opp-item-title">Organizar la arquitectura de contenido</p>
+                    <p class="opp-item-desc">
+                      La reestructuración de contenidos también mejora la semántica del sitio de
+                      cara a los buscadores.
+                    </p>
+                  </li>
+                  <li>
+                    <p class="opp-item-title">Aclarar la propuesta de valor</p>
+                    <p class="opp-item-desc">
+                      Un mensaje principal claro se traduce directamente en mejores títulos, H1 y
+                      metas orientadas a búsqueda intencional.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OBJETIVOS -->
+      <section class="section" id="objetivos">
+        <div class="wrap">
+          <p class="section-label">Objetivos del rediseño</p>
+
+          <p
+            style="
+              color: var(--ink-2);
+              max-width: 560px;
+              margin-bottom: 0;
+              line-height: 1.75;
+              font-size: 0.95rem;
+            "
+          >
+            Cada hallazgo de la auditoría apunta a uno o varios de estos objetivos. Usarlos como eje
+            del proceso permite traducir el diagnóstico directamente en etapas de trabajo.
+          </p>
+
+          <div class="objectives-grid">
+            <div class="obj-item">
+              <p class="obj-num">OBJ — 01</p>
+              <p class="obj-title">Aclarar la propuesta de valor</p>
+              <p class="obj-desc">
+                Definir un mensaje claro y específico para la audiencia. El punto de partida de
+                cualquier web.
+              </p>
+            </div>
+            <div class="obj-item">
+              <p class="obj-num">OBJ — 02</p>
+              <p class="obj-title">Definir el objetivo de conversión</p>
+              <p class="obj-desc">
+                Establecer qué debe lograr la web. Un foco claro articula y justifica cada decisión
+                de diseño.
+              </p>
+            </div>
+            <div class="obj-item">
+              <p class="obj-num">OBJ — 03</p>
+              <p class="obj-title">Organizar la arquitectura de contenido</p>
+              <p class="obj-desc">
+                Reestructurar secciones y reescribir contenido. Se traduce en arquitectura,
+                wireframing, storytelling y copy.
+              </p>
+            </div>
+            <div class="obj-item">
+              <p class="obj-num">OBJ — 04</p>
+              <p class="obj-title">Ilustrar información en imágenes</p>
+              <p class="obj-desc">
+                Crear recursos visuales que alivienen la lectura. Etapa posterior al copy: primero
+                el wireframe, luego la imagen.
+              </p>
+            </div>
+            <div class="obj-item">
+              <p class="obj-num">OBJ — 05</p>
+              <p class="obj-title">Diseñar una estrategia visual web</p>
+              <p class="obj-desc">
+                Crear una apariencia que facilite el consumo de información. Se trabaja a partir de
+                un moodboard como contrato de dirección de arte.
+              </p>
+            </div>
+            <div class="obj-item">
+              <p class="obj-num">OBJ — 06</p>
+              <p class="obj-title">Diseñar o consolidar la identidad corporativa</p>
+              <p class="obj-desc">
+                Si existe, organizarla mejor. Si no existe, crearla. La identidad es el sistema que
+                ordena el posicionamiento.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHECKLIST -->
+      <section class="section" id="checklist">
+        <div class="wrap">
+          <p class="section-label">Checklist de auditoría rápida</p>
+          <p
+            style="
+              color: var(--ink-2);
+              max-width: 560px;
+              margin-bottom: 0;
+              line-height: 1.75;
+              font-size: 0.95rem;
+            "
+          >
+            Para usar en campo: marca lo que detectas al revisar la web del cliente. Los ítems
+            marcados son tu argumento.
+          </p>
+
+          <div class="checklist" id="checklistEl">
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Sin impacto visual en el hero</strong>La primera pantalla no genera una
+                impresión positiva ni comunica profesionalismo.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Identidad gráfica inconsistente</strong>Colores, tipografías o logotipo
+                aplicados sin sistema o coherencia.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Fotografía sin criterio</strong>Mezcla de fotos de stock, calidades
+                distintas o sin línea estilística.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Mensaje principal genérico</strong>El headline podría aplicar a cualquier
+                empresa del rubro.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Sin llamado a la acción claro</strong>No hay CTA visible, es irrelevante o
+                hay varios compitiendo sin jerarquía.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Propuesta de valor no visible</strong>No queda claro qué hace la empresa ni
+                para quién en los primeros 3 segundos.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Composición sin jerarquía</strong>Los elementos no guían la lectura. No hay
+                orden F o Z. Todo compite en igual peso.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Espaciados inconsistentes</strong>Sin sistema base de espaciado. La página
+                se ve "apretada" o "suelta" sin control.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Secciones clave ausentes</strong>Faltan: características del producto,
+                proceso de trabajo, testimonios o casos de uso.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Sin prueba social</strong>No hay testimonios, logos de clientes, métricas,
+                reviews ni casos de éxito.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Contenido solo informativo, no persuasivo</strong>Los textos describen pero
+                no generan deseo, urgencia ni confianza.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Menú principal sin estrategia</strong>Incluye páginas irrelevantes o hereda
+                estructura del CMS sin revisar.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Footer sin información útil</strong>Sin mapa del sitio, datos de contacto,
+                legal ni CTA de respaldo.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Imágenes genéricas en páginas internas</strong>Páginas de servicios o blog
+                con imágenes de stock sin relación al contenido.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Carga lenta o experiencia móvil deficiente</strong>La web tarda en cargar o
+                no está adaptada correctamente a pantallas pequeñas.
+              </div>
+            </div>
+            <div class="check-item" onclick="toggle(this)">
+              <div class="check-box"></div>
+              <div class="check-text">
+                <strong>Sin estructura semántica básica</strong>Títulos duplicados, sin H1 claro,
+                URLs genéricas, imágenes sin alt text.
+              </div>
+            </div>
+          </div>
+
+          <p class="check-progress">Hallazgos detectados: <span id="counter">0</span> / 16</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="footer-copy">Auditoría de Diseño Web — Guía de diagnóstico y venta consultiva</p>
+        <a
+          href="https://www.cri.works"
+          target="_blank"
+          rel="noopener"
+          class="footer-copy"
+          style="color: var(--ink-3); text-decoration: none"
+          >www.cri.works</a
+        >
+      </div>
+    </footer>
+
+    <script>
+      function toggle(el) {
+        el.classList.toggle('checked')
+        updateCounter()
+      }
+
+      function updateCounter() {
+        const total = document.querySelectorAll('.check-item.checked').length
+        document.getElementById('counter').textContent = total
+      }
+    </script>
+  </body>
+</html>
